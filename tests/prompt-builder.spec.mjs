@@ -29,7 +29,7 @@ test('shares site navigation, theme, footer and search discovery', async ({page}
   await page.getByRole('button', {name: 'Open navigation'}).click();
   await expect(page.getByRole('dialog', {name: 'Explore the system'}).getByRole('link', {name: 'Brand prompt builder'})).toHaveAttribute('aria-current', 'page');
   await page.getByRole('button', {name: 'Close navigation'}).click();
-  await page.getByRole('button', {name: 'Switch colour theme'}).click();
+  await page.getByRole('button', {name: /Switch to (light|dark) theme/}).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', /light|dark/);
   await expect(page.getByRole('heading', {name: 'Brand prompt builder', level: 1})).toBeVisible();
 });
