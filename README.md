@@ -2,7 +2,7 @@
 
 Public documentation: https://brand.skunkworks.africa/
 
-Skunkworks Africa's design system provides the shared Skunkworks Group colour palette, semantic design tokens, framework-independent components and experience guidance. It contains 32 documentation pages plus the home page. No browser framework, remote font or analytics dependency is required.
+Skunkworks Africa's design system provides the shared Skunkworks Group colour palette, semantic design tokens, framework-independent components and experience guidance. It contains 34 documentation pages plus the home page. No browser framework, remote font or analytics dependency is required.
 
 ## Development
 
@@ -16,6 +16,7 @@ Install development dependencies with `npm install --ignore-scripts`, then `npx 
 - `build.mjs`: static HTML shell and resource generation.
 - `tokens.css`: canonical light and dark tokens and the Skunkworks Group palette. The build generates the JSON export.
 - `components.css` / `components.js`: reusable component resources.
+- `/service-states/`: reusable loading, empty, error and success examples, with accessible feedback and recovery guidance. The underlying `.sk-state` and `.sk-progress` styles are included in `components.css`.
 - `styles.css` / `site.js`: documentation shell and local examples.
 - `logos/content.mjs` / `logos/build.mjs`: logo combinations and self-contained SVG exports. The library offers SKUNKWORKS with AFRICA, ACADEMY and DIGITAL labels in horizontal and stacked layouts, plus transparent PNG downloads. See `assets/logos/README.md` for master provenance and format limitations.
 
