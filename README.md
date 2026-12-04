@@ -17,6 +17,7 @@ Install development dependencies with `npm install --ignore-scripts`, then `npx 
 - `tokens.css`: canonical light and dark tokens and the Skunkworks Group palette. The build generates the JSON export.
 - `components.css` / `components.js`: reusable component resources.
 - `styles.css` / `site.js`: documentation shell and local examples.
+- `logos/content.mjs` / `logos/build.mjs`: logo combinations and self-contained SVG exports. The library offers SKUNKWORKS with AFRICA, ACADEMY and DIGITAL labels in horizontal and stacked layouts, plus transparent PNG downloads. See `assets/logos/README.md` for master provenance and format limitations.
 
 Run the build after source edits and commit the generated files together. CI rejects generated-source drift.
 
