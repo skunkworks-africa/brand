@@ -16,7 +16,7 @@
     <a href="https://brand.skunkworks.africa/tokens/">Design tokens</a> ·
     <a href="https://brand.skunkworks.africa/downloads/">Downloads</a>
   </p>
-  <p><code>v1.0.0</code> · 32 documentation pages + home · Framework-independent · Light / dark</p>
+  <p><code>v1.0.0</code> · 33 documentation pages + home · Framework-independent · Light / dark</p>
 </div>
 
 [![One system. Every touchpoint. Identity, foundations, components and experiences.](assets/readme/hero.svg)](https://brand.skunkworks.africa/overview/)
