@@ -10,7 +10,8 @@ for(const path of routes){
  assert(html.includes('Skip to content'));assert(html.includes('lang="en-ZA"'));
  const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,'Duplicate IDs on '+path);
  for(const match of html.matchAll(/(?:href|src)="(\/[^"#]*)"/g)){
-  const target=root+match[1].slice(1)+(match[1].endsWith('/')?'index.html':'');
+  const pathname=match[1].split('?')[0];
+  const target=root+pathname.slice(1)+(pathname.endsWith('/')?'index.html':'');
   assert((await stat(target)).isFile(),'Missing local destination '+target);
  }
  for(const match of html.matchAll(/aria-(?:controls|labelledby|describedby)="([^"]+)"/g))for(const id of match[1].split(' '))assert(ids.includes(id),'Missing ARIA reference '+id);
