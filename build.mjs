@@ -1,7 +1,7 @@
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
-import {pages,groups,renderGroupSwatches} from './content.mjs';
+import {pages,groups,renderGroupSwatches,renderQatarProfile,renderQatarTokens} from './content.mjs';
 import {navigationIcons} from './navigation-icons.mjs';
 import {renderMotionTokens} from './motion/content.mjs';
 import {buildLogos} from './logos/build.mjs';
@@ -38,14 +38,17 @@ const css=await readFile(root+'tokens.css','utf8');
 function parse(block){return Object.fromEntries([...block.matchAll(/--sk-([\w-]+):\s*([^;]+);/g)].map(m=>[m[1],m[2].trim()]));}
 const light={};
 const groupPalette={};
+const qatarPalette={};
+const qatarPrefix='qatar-';
 const groupPrefix='group-';
 const academyPrefix='academy-';
 for(const [name,value] of Object.entries(parse(css.split(":root[data-theme='dark']")[0]))){
   if(name.startsWith(groupPrefix)) groupPalette[name.slice(groupPrefix.length)]=value;
+  else if(name.startsWith(qatarPrefix)) qatarPalette[name.slice(qatarPrefix.length)]=value;
   else if(!name.startsWith(academyPrefix)) light[name]=value;
 }
 const dark={...light,...parse(css.split(":root[data-theme='dark']")[1].split('@media')[0])};
-const tokens={version:'1.0.0',source:'tokens.css',themes:{light,dark},palettes:{group:groupPalette,academy:groupPalette}};
+const tokens={version:'1.0.0',source:'tokens.css',themes:{light,dark},palettes:{group:groupPalette,academy:groupPalette,qatar:qatarPalette}};
 await writeFile(root+'tokens.json',JSON.stringify(tokens,null,2)+'\n');
 const table=`<div class="sk-table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="sk-table"><caption>Token values generated from tokens.css</caption><thead><tr><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead><tbody>${Object.entries(light).map(([k,v])=>`<tr><th scope="row"><code>--sk-${k}</code></th><td><code>${escape(v)}</code></td><td><code>${escape(dark[k])}</code></td></tr>`).join('')}</tbody></table></div>`;
 const groupTable=`<div class="sk-table-wrap" tabindex="0" role="region" aria-label="Scrollable group palette tokens">
@@ -64,6 +67,8 @@ const renderedPages=pages.map(page=>({
     .replace('<div id="group-token-reference"></div>',groupTable)
     .replace('<div id="group-swatches"></div>',groupSwatches)
     .replace('<div id="motion-token-reference"></div>',motionTokens)
+    .replace('<div id="qatar-regional-reference"></div>',renderQatarProfile(qatarPalette))
+    .replace('<div id="qatar-token-reference"></div>',renderQatarTokens(qatarPalette))
 }));
 await writeFile(root+'index.html',shell('home','Home','The shared design language for Skunkworks Africa. Explore foundations, reusable components and experiences built with precision.',home()));
 for(const [i,p] of renderedPages.entries()){
