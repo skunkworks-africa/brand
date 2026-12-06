@@ -1,4 +1,81 @@
-# Skunkworks Brand Studio — Custom Azure Application
+<div align="center">
+
+# SKUNKWORKS · BRAND STUDIO
+
+### Design once. Localise everywhere. Govern centrally.
+
+**A custom-built creative workspace for Skunkworks members and authorised resellers.**
+
+[![Architecture](https://img.shields.io/badge/Architecture-Azure%20%2B%20GitHub-24242b?style=for-the-badge)](https://learn.microsoft.com/azure/)
+[![Design system](https://img.shields.io/badge/Brand-Design%20System-8A1538?style=for-the-badge)](https://brand.skunkworks.africa/)
+![Status](https://img.shields.io/badge/Status-Concept%20%2F%20Not%20deployed-555?style=for-the-badge)
+
+![Regional Brand Studio concept: Qatar, Australia and USA](assets/brand-studio-concept.svg)
+
+**[Explore the design system](https://brand.skunkworks.africa/) · [Logo guidance](https://brand.skunkworks.africa/logos/) · [Navigation guidance](https://brand.skunkworks.africa/navigation/)**
+
+</div>
+
+> [!IMPORTANT]
+> **Design concept, not a running application.** The illustration is a static preview. Animations, uploads, editor interactions and publishing are product requirements, not implemented features. GitHub Markdown supports diagrams and static illustrations; a functional interactive editor belongs in the future Azure-hosted application.
+
+## The experience at a glance
+
+| 01 · Upload | 02 · Compose | 03 · Localise | 04 · Review | 05 · Export |
+|:--|:--|:--|:--|:--|
+| Add images and approved reseller assets | Choose a governed template | Apply authorised regional tokens | Validate logo, accessibility and approvals | Generate traceable brand assets |
+| File validation + scanning | Live canvas + locked master identity | Qatar maroon, Australia blue, USA red/blue | Role-aware review queue | PNG, WebP and PDF as supported |
+
+### Product interaction storyboard
+
+```mermaid
+flowchart LR
+  A["🔐 Sign in"] --> B["📤 Upload"]
+  B --> C["🎛️ Brand canvas"]
+  C --> D{"🌍 Select region"}
+  D --> E["Qatar · Maroon"]
+  D --> F["Australia · Blue"]
+  D --> G["USA · Red / Blue"]
+  E --> H["👁️ Responsive preview"]
+  F --> H
+  G --> H
+  H --> I{"Approval needed?"}
+  I -->|Yes| J["Brand review"]
+  J --> K["📦 Export"]
+  I -->|No| K
+```
+
+### Motion and interaction direction
+
+| Surface | Proposed behaviour | Accessibility requirement |
+|:--|:--|:--|
+| Canvas | Smooth transition between region accents | Respect `prefers-reduced-motion` |
+| Upload | Clear progress and scan states | Keyboard-operable upload and announcements |
+| Templates | Subtle reveal on selection | Never depend on hover |
+| Preview | Desktop/mobile, light/dark, language switches | Preserve focus and reading order |
+| Approval | Status transitions and audit trail | Never convey status by colour alone |
+
+### Azure application topology
+
+```mermaid
+flowchart TB
+  U["Members · Resellers · Brand admins"] --> FE["React / TypeScript · Azure Static Web Apps"]
+  FE --> ID["Microsoft Entra ID / External ID"]
+  FE --> API[".NET isolated Azure Functions"]
+  API --> DB[("Azure SQL · Tenant-scoped records")]
+  API --> BL[("Private Blob Storage · Assets")]
+  API --> Q["Queue / Service Bus · Render jobs"]
+  Q --> WORK["Managed-identity render worker"]
+  WORK --> BL
+  API --> KV["Azure Key Vault"]
+  API --> SHOP["Shopify Admin API · Optional commerce"]
+  GIT["GitHub Actions · OIDC · CI/CD"] -.-> FE
+  GIT -.-> API
+```
+
+---
+
+## Technical specification
 
 Status: architecture proposal; not deployed. Source of truth: https://brand.skunkworks.africa/
 
