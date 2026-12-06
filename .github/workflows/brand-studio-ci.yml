@@ -1,0 +1,22 @@
+name: Brand Studio frontend validation
+on:
+  push:
+    branches: [feature/brand-studio-architecture]
+    paths: ['studio/**', '.github/workflows/brand-studio-ci.yml']
+  pull_request:
+    paths: ['studio/**', '.github/workflows/brand-studio-ci.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: studio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --ignore-scripts
+      - run: npm run build
