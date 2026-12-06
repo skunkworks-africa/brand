@@ -22,6 +22,12 @@ function contrast(a,b){const values=[luminance(a),luminance(b)].sort((a,b)=>b-a)
 for(const [name,t] of Object.entries(tokens.themes)){
  for(const [fg,bg,min] of [['text','bg',4.5],['muted','bg',4.5],['muted','surface',4.5],['on-action','action',4.5],['control-border','bg',3],['focus','bg',3],['danger','bg',4.5],['success','bg',4.5]])assert(contrast(t[fg],t[bg])>=min,`${name} contrast: ${fg}/${bg}`);
 }
+// Guard the neutral-first global system: blue is semantic information only, never a default interaction colour.
+for (const [name, theme] of Object.entries(tokens.themes)) {
+ assert.equal(theme.action, name==='light' ? '#111111' : '#f5f5f5', `${name} action must remain monochrome`);
+ assert(!['#005fcc','#91caff'].includes(theme.focus.toLowerCase()), `${name} focus must not use blue`);
+ assert(['#005fcc','#91caff'].includes(theme.info.toLowerCase()), `${name} info token must retain the approved informational blue`);
+}
 const groupPalette=tokens.palettes.group;
 assert.deepEqual(tokens.palettes.academy,groupPalette,'Academy palette aliases must match the group palette');
 for(const [foreground,background] of [
