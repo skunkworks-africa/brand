@@ -51,5 +51,26 @@ assert(qatarColourHtml.includes('id="qatar-regional-theme"'));
 assert(qatarTokenHtml.includes('id="qatar-tokens"'));
 assert(search.find(item=>item.url==='/colour/').text.includes('Skunkworks Qatar'));
 for(const key of Object.keys(qatar)) assert(tokenSearchEntry.text.includes('--sk-qatar-'+key),'Regional token not searchable: '+key);
+
+const expectedNeutrals={"carbon":"#111111","charcoal":"#202020","white":"#FFFFFF","warm-white":"#F7F7F5","warm-gray":"#D4D4D2"};
+for(const [k,v] of Object.entries(expectedNeutrals)) assert.equal(groupPalette[k],v,'Group neutral '+k);
+const legacyPalette={"ink-navy":"#03033A","skunk-blue":"#1E6BD0","signal-orange":"#F24208","white":"#FFFFFF","off-white":"#F7F9FC","graphite":"#15171A","steel-gray":"#D8DEE8","slate-text":"#5A6472"};
+for(const [k,v] of Object.entries(legacyPalette)) assert.equal(groupPalette[k],v,'Legacy compatibility '+k);
+assert.deepEqual(qatar,{"carbon":"#111111","white":"#FFFFFF","off-white":"#F7F7F5","graphite":"#15171A","muted":"#595959","border":"#D4D4D4","control-border":"#767676","maroon":"#8A1538","deep-maroon":"#6F102D","maroon-tint":"#E8A6B7","dark-border":"#999999","dark-hover":"#303030"},'Qatar approved palette must not change as part of Group migration');
+for(const [name,t] of Object.entries(tokens.themes)){
+ for(const k of ['bg','surface','layer','text','muted','border','control-border','action','on-action','hover']){
+  const hex=t[k].toLowerCase();assert(/^#[0-9a-f]{6}$/.test(hex),name+' invalid neutral '+k);
+  const channels=hex.slice(1).match(/../g);assert(channels.every(c=>c===channels[0]),name+' non-neutral default '+k);
+ }
+ for(const bg of ['bg','surface','layer'])assert(contrast(t.link,t[bg])>=4.5,name+' functional link contrast '+bg);
+}
+for(const [fg,bg] of [['white','carbon'],['white','charcoal'],['carbon','white'],['carbon','warm-white']]) assert(contrast(groupPalette[fg],groupPalette[bg])>=4.5,'Monochrome pairing '+fg+'/'+bg);
+const groupColour=qatarColourHtml.split('id="group-palette"')[1].split('</section>')[0];
+const ratioBar=groupColour.match(/<div class="group-ratio-bar"[^>]*>([\s\S]*?)<\/div>/)[1];
+const ratioTokens=[...ratioBar.matchAll(/var\(--sk-group-([\w-]+)\)/g)].map(m=>m[1]);
+assert.deepEqual(ratioTokens,['warm-white','carbon'],'Default composition must be monochrome');
+assert(!groupColour.includes('Dark hero backgrounds, navigation shells and product surfaces.'),'Legacy navy structural guidance');
+for(const k of Object.keys(expectedNeutrals))assert(tokenSearchEntry.text.includes('--sk-group-'+k),'Neutral not searchable: '+k);
+assert(tokenSearchEntry.text.includes('--sk-link'),'Link role not searchable');
 assert.equal((await readFile(root+'CNAME','utf8')).trim(),'brand.skunkworks.africa');
 console.log(`PASS: ${routes.length} pages, local links, unique IDs, ARIA references, search coverage and contrast for both themes and the group palette.`);
