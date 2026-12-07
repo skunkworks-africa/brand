@@ -14,17 +14,21 @@ function swatch(name,value,background=value,rgb){
 }
 
 const groupSwatchSections=[
-  ['Primary colours', [
-    ['ink-navy','Ink Navy','Dark hero backgrounds, navigation shells and product surfaces.'],
-    ['skunk-blue','Skunk Blue','Primary accent for calls to action, links, active states and approved blue marks.'],
-    ['signal-orange','Signal Orange','Dividers, alerts, campaign accents and emphasis.'],
-    ['white','White','Open space, reversed marks, documents and content surfaces.']
+  ["Monochrome foundations", [
+    ["carbon","Carbon","Dark structural heroes, navigation, footer and inverse panels."],
+    ["charcoal","Charcoal","Secondary dark structural surfaces."],
+    ["white","White","Primary light canvas and inverse text."],
+    ["warm-white","Warm White","Secondary light canvas and cards."],
+    ["warm-gray","Warm Gray","Decorative neutral dividers; not a control boundary."]
   ]],
-  ['Supporting neutrals', [
-    ['off-white','Off White','Secondary backgrounds for websites, applications and documents.'],
-    ['graphite','Graphite','Body text and dark interface surfaces.'],
-    ['steel-gray','Steel Gray','Subtle dividers and decorative borders.'],
-    ['slate-text','Slate Text','Secondary text on light surfaces.']
+  ["Legacy primitives and functional accents", [
+    ["ink-navy","Ink Navy","Legacy artwork and compatibility only; never a default structural surface."],
+    ["skunk-blue","Skunk Blue","Legacy functional link, information and status accent only; never decorative or structural."],
+    ["signal-orange","Signal Orange","Legacy approved artwork or explicitly authorised campaign detail; not a default interface accent."],
+    ["off-white","Off White","Legacy cool surface; migrate default surfaces to Warm White or semantic roles."],
+    ["graphite","Graphite","Legacy body text; prefer theme-aware semantic text."],
+    ["steel-gray","Steel Gray","Legacy cool divider; prefer semantic borders."],
+    ["slate-text","Slate Text","Legacy secondary text; prefer semantic muted text."]
   ]]
 ];
 
@@ -41,10 +45,8 @@ export function renderGroupSwatches(palette){
 }
 
 const groupUsage=[
-  [70,'off-white','White / Off White','Main website and app surfaces, documents and presentations.'],
-  [20,'ink-navy','Ink Navy / Graphite','Text, dark interface surfaces and hero backgrounds.'],
-  [8,'skunk-blue','Skunk Blue','Calls to action, links, active states and brand highlights.'],
-  [2,'signal-orange','Signal Orange','Dividers, alerts and campaign accents.']
+  [70,"warm-white","White / warm greys","Light canvas, cards, documents and breathing room."],
+  [30,"carbon","Black / charcoal","Structural heroes, navigation, footer, text and inverse panels."]
 ];
 
 export const groups=[
@@ -72,7 +74,7 @@ page('developing','Build on shared foundations.','Use the design system in any f
  section('Source and downloads','<p><a href="https://github.com/skunkworks-africa/brand">Explore the GitHub repository ↗</a> or use the <a href="/downloads/">downloadable resources</a>.</p>'));
 page('identity','Precision by design.','A singular identity for technology, intelligence, infrastructure and learning.',
  section('Built to move what’s next.',`<p>Our identity is confident, purposeful and deliberately restrained. Black and white give the work room to speak. A disciplined grid makes complex information easier to understand. Large typography introduces ideas; smaller type makes them useful.</p><div class="identity-specimen"><span>SW / AFRICA</span><strong>PRECISION<br>BY DESIGN.</strong><span>STRATEGY / ENGINEERING / INTELLIGENCE / LEARNING</span></div>`)+
- guide('Apply the identity',['Use approved master assets and preserve their proportions.','Use the <a href="/colour/#group-palette">Skunkworks Group palette</a> for brand colours across the group. Keep status and data colours consistent in meaning.','Give important ideas space. Avoid ornamental gradients, effects and unnecessary animation.','Use the same tokens across regions; localise content, formats and examples to the audience.'])+section('Continue',link('logos','Explore approved logos')));
+ guide('Apply the identity',['Use approved master assets and preserve their proportions.','Use the <a href="/colour/#group-palette">Skunkworks Group palette</a> for brand colours across the group. Keep status and data colours consistent in meaning.','Give important ideas space. Avoid ornamental gradients, effects and unnecessary animation.','Keep Group structure monochrome; localise content, formats and examples, and apply only explicitly approved regional accent profiles.'])+section('Continue',link('logos','Explore approved logos')));
 page('logos','Recognisable at every scale.','Choose a standalone mark, a SKUNKWORKS combination, or a division and region label. Download horizontal and stacked versions for light and dark surfaces.',
  renderLogoLibrary()+
  section('Logo library',`<div class="logo-grid"><article class="logo-card light"><img src="https://www.skunkworks.africa/assets/logo-black.png" alt="Black Skunkworks master mark"><h3>Primary / Dark mark</h3><p>For light surfaces.</p><a href="https://www.skunkworks.africa/assets/logo-black.svg">Open SVG ↗</a> <a href="https://www.skunkworks.africa/assets/logo-black.png">Open PNG ↗</a></article><article class="logo-card dark master-inverse"><img src="/assets/logos/mark-white.svg" alt="White Skunkworks master mark"><h3>Inverse / Light mark</h3><p>For dark surfaces.</p><a href="https://www.skunkworks.africa/assets/logo-white.svg">Open SVG ↗</a> <a href="https://www.skunkworks.africa/assets/logo-white.png">Open PNG ↗</a></article></div><p class="caption">Master assets are served from the canonical corporate website. Use your browser’s save option for off-site files.</p>`)+
@@ -84,14 +86,14 @@ page('colour','Colour with a purpose.','The core palette, paired light and dark 
  section('The core palette',`<div class="swatch-grid">${[['White','#FFFFFF'],['Black','#000000'],['Surface','#F2F2F2'],['Text','#111111'],['Muted','#595959']].map(([name,value])=>swatch(name,value)).join('')}</div>`)+
  `<section class="doc-section" id="group-palette">
   <h2 id="academy-palette">Skunkworks Group palette</h2>
-  <p>Use this shared palette across Skunkworks group companies and brands. It applies to websites, applications, storefronts, learning experiences, presentations, documents and campaigns. Select a swatch to copy its exact hex value.</p>
+  <p>Monochrome first across all Skunkworks Group companies and brands: websites, apps, storefronts, learning experiences, documents and campaigns. Use semantic roles for interfaces and these fixed values for intentional brand compositions. Select a swatch to copy its exact hex value.</p>
   <div id="group-swatches"></div>
   <h3>Colour usage ratio</h3>
-  <p>Use these proportions as a starting point for light layouts.</p>
+  <p>Illustrative light composition: 70% white or warm greys, 30% black or charcoal; dark layouts may reverse the balance. Default structural colour is entirely neutral, not a pixel quota. Blue is reserved for functional links, focus, information and status; never decorative fills, gradients or hero backgrounds. Approved regional profiles may add their documented accent without changing the Group defaults. Exclude original photography, vendor marks and approved artwork from the composition.</p>
   <div class="group-ratio-bar" aria-hidden="true">${groupUsage.map(([share,token])=>`<span style="width:${share}%;background:var(--sk-group-${token})"></span>`).join('')}</div>
   <dl class="group-ratio-key">${groupUsage.map(([share,,name,usage])=>`<div><dt>${share}% · ${name}</dt><dd>${usage}</dd></div>`).join('')}</dl>
   <h3>Text and background pairings</h3>
-  <p>Use White text on Ink Navy or Skunk Blue, and Graphite text on Signal Orange. On Off White, use Slate Text for secondary copy and underlined Skunk Blue for links. Use underlined White for links on Ink Navy.</p>
+  <p>Use White on Carbon or Charcoal and Carbon on White or Warm White. Use theme-matched --sk-text, --sk-muted and --sk-control-border for normal surfaces; pair --sk-action with --sk-on-action for neutral primary actions. Underline links and use --sk-link for optional functional blue on matching theme surfaces. Preserve accessible focus, success, warning and error colours with non-colour cues. On deliberately inverse sections, use white underlined links and verify focus contrast. Do not recolour approved logos or partner artwork.</p>
   <p><a href="/tokens/#group-tokens">Group colour token reference</a></p>
 </section>`+
  section('Use roles, not raw values','<p><code>--sk-bg</code> is the canvas. <code>--sk-surface</code> groups content. <code>--sk-text</code> carries primary content, while <code>--sk-muted</code> supports it. <code>--sk-action</code> and <code>--sk-on-action</code> must always be used together.</p><p>Success, warning, error and focus colours have functional meaning. Keep that meaning consistent and include an icon or text label so colour is never the only cue.</p>')+
@@ -192,7 +194,7 @@ page('tokens','A shared source of truth.','Semantic tokens connect brand decisio
 section('Token reference','<div id="token-reference"></div><p><a href="/tokens.json" download>Download machine-readable tokens ↓</a> · <a href="/tokens.css" download>Download CSS tokens ↓</a></p>')+
 `<section class="doc-section" id="group-tokens">
   <h2 id="academy-tokens">Skunkworks Group palette tokens</h2>
-  <p>Use <code>--sk-group-*</code> in CSS and <code>palettes.group</code> in JSON for the shared group colours. Map these fixed values to your application’s semantic roles.</p>
+  <p>Use <code>--sk-group-carbon</code>, <code>--sk-group-charcoal</code>, <code>--sk-group-white</code>, <code>--sk-group-warm-white</code> and <code>--sk-group-warm-gray</code> for fixed monochrome compositions; prefer <code>--sk-bg</code>, <code>--sk-surface</code>, <code>--sk-text</code> and paired action roles for theme-aware components. Use <code>--sk-link</code> for optional functional links only. Existing Ink Navy, Skunk Blue, Signal Orange and cool neutral tokens retain their exact values for compatibility; their presence in <code>palettes.group</code> does not authorise structural use. Regional palettes remain opt-in.</p>
   <div id="group-token-reference"></div>
   <p class="caption">The earlier <code>--sk-academy-*</code> properties and <code>palettes.academy</code> export are compatibility aliases for the group palette.</p>
   <p><a href="/colour/#group-palette">Group swatches and usage guidance</a></p>
@@ -216,7 +218,7 @@ section('What this site stores','<div class="sk-table-wrap" tabindex="0" role="r
 section('Optional services','<p>No optional analytics, advertising scripts or tracking cookies are loaded by this release. The preference panel records your choice for optional analytics; it does not activate an analytics service. A future integration must honour that choice before loading.</p><button class="sk-button secondary" type="button" data-preferences>Manage preferences</button>')+
 section('External services','<p>The site is hosted on GitHub Pages. Approved logo images load from the Skunkworks corporate website. Following an employee, Academy, GitHub or other external link takes you to that service, where its own sign-in and privacy practices apply.</p><p>For questions or a request about personal information, contact <a href="mailto:info@skunkworks.africa?subject=Privacy%20request">info@skunkworks.africa</a>. This page describes the design-system website, rather than every Skunkworks service.</p>'));
 
-page('prompt-builder','Brand prompt builder','Create a brand-aware prompt for Meta AI or your preferred image editor.',`<div class="prompt-grid"><section class="prompt-panel" aria-labelledby="brief-title"><span class="eyebrow">01 / Your creative brief</span><h2 id="brief-title">Define the details.</h2><p>Choose your audience and describe the product or campaign.</p><label class="sk-label" for="country">Market</label><select class="sk-input" id="country"><option value="South Africa">South Africa</option><option value="Portugal">Portugal</option><option value="Cameroon">Cameroon</option><option value="Namibia">Namibia</option><option value="Botswana">Botswana</option><option value="Other">Other</option></select><label class="sk-label" for="language">Audience language</label><select class="sk-input" id="language"></select><label class="sk-label" for="custom" id="custom-label" hidden>Language or regional variant</label><input class="sk-input" id="custom" hidden maxlength="80"><label class="sk-label" for="product">Product or service</label><input class="sk-input" id="product" maxlength="160" placeholder="e.g. Windows 11 Pro"><label class="sk-label" for="identity">Country, division or page label</label><input class="sk-input" id="identity" maxlength="120" placeholder="e.g. Skunkworks Africa"><label class="sk-label" for="brief">Creative brief</label><textarea class="sk-input" id="brief" rows="4" placeholder="Describe the visual and campaign"></textarea><button class="sk-button" type="button" id="generate">Create prompt <span aria-hidden="true">→</span></button></section><section class="prompt-panel prompt-result" aria-labelledby="result-title"><span class="eyebrow">02 / Ready to create</span><h2 id="result-title">Take it to your editor.</h2><p>Copy the prompt into Meta AI or your preferred image editor.</p><label class="sk-label" for="output">Prompt</label><textarea class="sk-input" id="output" rows="14" readonly></textarea><button class="sk-button secondary" type="button" id="copy">Copy prompt</button><p id="status" role="status" aria-live="polite"></p><div class="prompt-note"><strong>Keep the mark exact.</strong><p>Use an <a href="/logos/">approved Skunkworks logo</a> and add descriptors as editable text, or use an approved lockup. Review translations, product details and artwork before publishing.</p></div></section></div>`);
+page('prompt-builder','Brand prompt builder','Create a brand-aware prompt for Meta AI or your preferred image editor.',`<div class="prompt-grid"><section class="prompt-panel" aria-labelledby="brief-title"><span class="eyebrow">01 / Your creative brief</span><h2 id="brief-title">Define the details.</h2><p>Choose your audience and describe the product or campaign. Group defaults are monochrome; Qatar uses its approved regional profile.</p><label class="sk-label" for="country">Market</label><select class="sk-input" id="country"><option value="South Africa">South Africa</option><option value="Portugal">Portugal</option><option value="Cameroon">Cameroon</option><option value="Namibia">Namibia</option><option value="Botswana">Botswana</option><option value="Qatar">Qatar</option><option value="Other">Other</option></select><label class="sk-label" for="language">Audience language</label><select class="sk-input" id="language"></select><label class="sk-label" for="custom" id="custom-label" hidden>Language or regional variant</label><input class="sk-input" id="custom" hidden maxlength="80"><label class="sk-label" for="product">Product or service</label><input class="sk-input" id="product" maxlength="160" placeholder="e.g. Windows 11 Pro"><label class="sk-label" for="identity">Country, division or page label</label><input class="sk-input" id="identity" maxlength="120" placeholder="e.g. Skunkworks Africa"><label class="sk-label" for="brief">Creative brief</label><textarea class="sk-input" id="brief" rows="4" placeholder="Describe the visual and campaign"></textarea><button class="sk-button" type="button" id="generate">Create prompt <span aria-hidden="true">→</span></button></section><section class="prompt-panel prompt-result" aria-labelledby="result-title"><span class="eyebrow">02 / Ready to create</span><h2 id="result-title">Take it to your editor.</h2><p>Copy the prompt into Meta AI or your preferred image editor.</p><label class="sk-label" for="output">Prompt</label><textarea class="sk-input" id="output" rows="14" readonly></textarea><button class="sk-button secondary" type="button" id="copy">Copy prompt</button><p id="status" role="status" aria-live="polite"></p><div class="prompt-note"><strong>Keep the mark exact.</strong><p>Use an <a href="/logos/">approved Skunkworks logo</a> and add descriptors as editable text, or use an approved lockup. Review translations, product details and artwork before publishing.</p></div></section></div>`);
 
 // Qatar regional profile; keep generated pages and the Group identity separate.
 export function renderQatarProfile(p) {
