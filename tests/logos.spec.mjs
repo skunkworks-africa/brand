@@ -62,3 +62,35 @@ test('PNG failures offer recovery and SVG links remain available without JavaScr
   await expect(noJsPage.locator('.lockup-grid a[download]')).toHaveCount(16);
   await context.close();
 });
+
+test('all logo tiles use matching monochrome surfaces and transparent local artwork in both themes', async ({page}) => {
+  test.setTimeout(60_000);
+  await page.goto('/logos/');
+  await page.getByRole('button', {name:'Required only', exact:true}).first().click();
+  const cards = page.locator('.logo-grid .logo-card');
+  await expect(cards).toHaveCount(18);
+  await expect(page.locator('.master-primary img')).toHaveAttribute('src', '/assets/logos/mark-black.svg');
+  await expect(page.locator('.master-inverse img')).toHaveAttribute('src', '/assets/logos/mark-white.svg');
+  for (const theme of ['light','dark']) {
+    await page.evaluate(theme => document.documentElement.dataset.theme = theme, theme);
+    for (const width of [320,1440]) {
+      await page.setViewportSize({width,height:1000});
+      for (const card of await cards.all()) {
+        const img = card.locator('img');
+        await img.scrollIntoViewIfNeeded();
+        await expect.poll(() => img.evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
+        const dark = await card.evaluate(el => el.classList.contains('dark'));
+        await expect(card).toHaveCSS('background-color', dark ? 'rgb(0, 0, 0)' : 'rgb(255, 255, 255)');
+        await expect(img).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+        const corners = await img.evaluate(image => {
+          const canvas = document.createElement('canvas');
+          canvas.width = canvas.height = 64;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(image, 0, 0, 64, 64);
+          return [[0,0],[63,0],[0,63],[63,63]].map(([x,y]) => ctx.getImageData(x,y,1,1).data[3]);
+        });
+        expect(corners).toEqual([0,0,0,0]);
+      }
+    }
+  }
+});
