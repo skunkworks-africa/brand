@@ -15,6 +15,39 @@ test('Escape closes search with a populated search input',async({page})=>{
 test('theme persists and swaps the approved logo',async({page})=>{
  await page.emulateMedia({colorScheme:'light'});await page.goto('/');await requiredOnly(page);await page.getByRole('button',{name:'Switch to dark theme'}).click();await expect(page.locator('html')).toHaveAttribute('data-theme','dark');await expect(page.locator('.mark-dark')).toBeVisible();await page.reload();await expect(page.locator('html')).toHaveAttribute('data-theme','dark');await page.getByRole('button',{name:'Switch to light theme'}).click();await expect(page.locator('.mark-light')).toBeVisible();
 });
+
+test('header uses transparent local master marks in light and dark system themes',async({page})=>{
+ for(const theme of ['light','dark']){
+  await page.emulateMedia({colorScheme:theme});
+  await page.goto('/');
+  if(await page.locator('#consent-banner').isVisible())await requiredOnly(page);
+  for(const width of [320,1440]){
+   await page.setViewportSize({width,height:900});
+   const mark=page.locator('.brand-mark .mark-'+theme);
+   const other=page.locator('.brand-mark .mark-'+(theme==='dark'?'light':'dark'));
+   await expect(mark).toHaveAttribute('src','/assets/logos/mark-'+(theme==='dark'?'white':'black')+'.svg');
+   await expect(mark).toBeVisible();
+   await expect(other).toBeHidden();
+   await expect(page.locator('.brand-mark')).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+   await expect(mark).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+   await expect.poll(()=>mark.evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
+   const pixels=await mark.evaluate(img=>{
+    const canvas=document.createElement('canvas');
+    canvas.width=canvas.height=64;
+    const ctx=canvas.getContext('2d');
+    ctx.drawImage(img,0,0,64,64);
+    const corners=[[0,0],[63,0],[0,63],[63,63]].map(([x,y])=>ctx.getImageData(x,y,1,1).data[3]);
+    const data=ctx.getImageData(0,0,64,64).data;
+    let opaque=0,transparent=0;
+    for(let i=3;i<data.length;i+=4){if(data[i]===255)opaque++;if(data[i]===0)transparent++;}
+    return {corners,opaque,transparent};
+   });
+   expect(pixels.corners).toEqual([0,0,0,0]);
+   expect(pixels.opaque).toBeGreaterThan(0);
+   expect(pixels.transparent).toBeGreaterThan(0);
+  }
+ }
+});
 test('consent is persisted, editable and can be revoked',async({page})=>{
  await page.goto('/');await requiredOnly(page);await expect(page.locator('#consent-banner')).toBeHidden();expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('skw-design-consent')).analytics)).toBe(false);await page.getByRole('button',{name:'Cookie preferences'}).click();await page.locator('#analytics-choice').check();await page.getByRole('button',{name:'Save preferences'}).click();await page.reload();expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('skw-design-consent')).analytics)).toBe(true);await page.getByRole('button',{name:'Cookie preferences'}).click();await page.locator('#preferences-required').click();expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('skw-design-consent')).analytics)).toBe(false);
 });
