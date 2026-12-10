@@ -4,8 +4,15 @@ import {fileURLToPath} from 'node:url';
 import {pages} from '../content.mjs';
 const root=fileURLToPath(new URL('..',import.meta.url));
 const routes=['',...pages.map(p=>p.slug+'/')];
+function checkHeaderLogo(html,path){
+ const mark=html.match(/<span class="brand-mark">([\s\S]*?)<\/span>/)?.[1];
+ assert(mark,path+' missing header mark');
+ assert.equal(mark,'<img class="mark-light" src="/assets/logos/mark-black.svg" alt=""><img class="mark-dark" src="/assets/logos/mark-white.svg" alt="">',path+' must use the approved local transparent header marks');
+}
+checkHeaderLogo(await readFile(root+'404.html','utf8'),'404.html');
 for(const path of routes){
  const html=(await readFile(root+path+'index.html','utf8')).replace(/<pre\b[^>]*>[\s\S]*?<\/pre>/g,'');
+ checkHeaderLogo(html,path+'index.html');
  assert.equal((html.match(/<h1[ >]/g)||[]).length,1,path+' must have one h1');
  assert(html.includes('Skip to content'));assert(html.includes('lang="en-ZA"'));
  const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,'Duplicate IDs on '+path);
