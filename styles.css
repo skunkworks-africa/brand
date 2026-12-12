@@ -61,3 +61,4 @@
 .lead-next p,.lead-form-panel>p,.lead-form-panel form>p { font-size:14px; }
 .lead-form-panel .sk-check { margin-bottom:16px; }
 @media(max-width:700px) { .lead-example { grid-template-columns:1fr; } }
+.state-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0}.state-grid .sk-state{display:flex;flex-direction:column;align-items:flex-start;gap:0}.state-grid .sk-state p{max-width:40ch}.state-grid .sk-state .sk-button,.state-grid .sk-state label{margin-top:auto}.state-grid .sk-progress{max-width:300px}@media(max-width:650px){.state-grid{grid-template-columns:1fr}}
