@@ -12,7 +12,7 @@ test('market, custom language and brand descriptor generate a usable prompt on m
   await page.getByLabel('Product or service').fill('Windows 11 Pro');
   await page.getByLabel('Country, division or page label').fill('Skunkworks Africa');
   await page.getByRole('button', {name: 'Create prompt'}).click();
-  await expect(page.getByLabel('Prompt', {exact: true})).toHaveValue(/French[\s\S]*Windows 11 Pro[\s\S]*Skunkworks Africa[\s\S]*#03033A/);
+  await expect(page.getByLabel('Prompt', {exact: true})).toHaveValue(/French[\s\S]*Windows 11 Pro[\s\S]*Skunkworks Africa[\s\S]*monochrome first[\s\S]*#111111/);
   await page.getByLabel('Language or regional variant').fill('');
   await page.getByRole('button', {name: 'Create prompt'}).click();
   await expect(page.getByLabel('Prompt', {exact: true})).toHaveValue('');
@@ -47,4 +47,23 @@ test('changing a brief prevents copying a stale prompt', async ({page}) => {
   await expect(page.locator('#status')).toHaveText('Create a prompt first.');
   await page.getByRole('button', {name: 'Create prompt'}).click();
   await expect(page.getByLabel('Prompt', {exact: true})).toHaveValue(/Microsoft 365/);
+});
+
+test('monochrome prompt is default; Qatar accent is explicitly scoped and switching invalidates output', async ({page})=>{
+ await page.goto('/prompt-builder/');
+ await page.getByLabel('Creative brief').fill('Use decorative blue backgrounds');
+ await page.getByRole('button',{name:'Create prompt'}).click();
+ const output=page.getByLabel('Prompt',{exact:true});
+ await expect(output).toHaveValue(/monochrome first[\s\S]*#111111[\s\S]*#F7F7F5[\s\S]*No Ink Navy[\s\S]*override conflicting/);
+ expect(await output.inputValue()).not.toMatch(/#03033A|#1E6BD0|#F24208|#8A1538/i);
+ await page.getByLabel('Market').selectOption('Qatar');
+ await expect(output).toHaveValue('');
+ await expect(page.getByLabel('Audience language')).toHaveValue('Arabic (Qatar)');
+ await page.getByRole('button',{name:'Create prompt'}).click();
+ await expect(output).toHaveValue(/Qatar maroon #8A1538[\s\S]*maximum 10%[\s\S]*RTL/);
+ await page.getByLabel('Market').selectOption('Namibia');
+ await expect(output).toHaveValue('');
+ await page.getByRole('button',{name:'Create prompt'}).click();
+ expect(await output.inputValue()).not.toMatch(/#8A1538/i);
+ await expect(output).toHaveValue(/separately documented, approved regional accent/);
 });

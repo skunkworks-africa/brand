@@ -114,7 +114,7 @@ test('group swatches copy hex, fit mobile and support earlier token names and li
  const skunkBlue=palette.getByRole('button',{name:/Skunk Blue/});
  await expect(page.getByRole('heading',{name:'The core palette'})).toBeVisible();
  await expect(page.locator(':target')).toContainText('Skunkworks Group palette');
- await expect(palette.getByRole('button')).toHaveCount(8);
+ await expect(palette.getByRole('button')).toHaveCount(12);
  await expect(skunkBlue).toContainText('RGB 30, 107, 208');
  await expect(skunkBlue.locator('span')).toHaveCSS('background-color','rgb(30, 107, 208)');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
@@ -136,4 +136,17 @@ test('group swatches copy hex, fit mobile and support earlier token names and li
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
  await page.goto('/tokens/#academy-tokens');
  await expect(page.locator(':target')).toHaveText('Skunkworks Group palette tokens');
+});
+
+for(const theme of ['light','dark'])test(`Group structural colours are neutral in ${theme} theme`,async({page})=>{
+ await page.emulateMedia({colorScheme:theme});await page.goto('/');await requiredOnly(page);
+ const expected=theme==='light'?'rgb(255, 255, 255)':'rgb(17, 17, 17)';
+ await expect(page.locator('body')).toHaveCSS('background-color',expected);
+ await expect(page.locator('.topbar')).toHaveCSS('background-color',expected);
+ await expect(page.locator('.hero-visual')).toHaveCSS('background-color','rgb(17, 17, 17)');
+ await expect(page.locator('.brand-feature-mark')).toHaveCSS('background-color','rgb(17, 17, 17)');
+ await expect(page.locator('.hero-visual')).toHaveCSS('color','rgb(255, 255, 255)');
+ await page.goto('/colour/#group-palette');
+ const colours=await page.locator('#group-palette .group-ratio-bar span').evaluateAll(spans=>spans.map(s=>getComputedStyle(s).backgroundColor));
+ expect(colours).toEqual(['rgb(247, 247, 245)','rgb(17, 17, 17)']);
 });
