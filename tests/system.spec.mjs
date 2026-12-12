@@ -27,6 +27,59 @@ test('dialog closes with Escape and returns focus',async({page})=>{
 test('form validation and table empty state are useful',async({page})=>{
  await page.goto('/forms/');await requiredOnly(page);await page.getByRole('button',{name:'Validate example'}).click();await expect(page.locator('#example-name')).toHaveAttribute('aria-invalid','true');await page.locator('#example-name').fill('Example Learner');await page.getByRole('button',{name:'Validate example'}).click();await expect(page.locator('#form-result')).toContainText('No data was sent');await page.goto('/tables/');await page.locator('#table-filter').fill('nothingmatches');await expect(page.locator('#table-status')).toContainText('No resources match');await page.locator('#table-filter').fill('');await page.locator('#table-sort').click();await expect(page.locator('th[aria-sort]')).toHaveAttribute('aria-sort','ascending');
 });
+test('contact form explains errors, preserves entries and supports recovery',async({page})=>{
+ await page.goto('/forms/');await requiredOnly(page);
+ const form=page.locator('#contact-example');
+ await form.locator('#contact-phone').fill('+27 11 555 0123');
+ await form.locator('#contact-message').fill('Please contact me about training.');
+ await form.getByRole('button',{name:'Check contact details'}).click();
+ await expect(form.locator('#contact-errors')).toBeFocused();
+ await expect(form.locator('#contact-errors li')).toHaveCount(2);
+ await expect(form.locator('#contact-name')).toHaveAttribute('aria-invalid','true');
+ await form.locator('#contact-errors').getByRole('link',{name:'Enter your name.'}).click();
+ await expect(form.locator('#contact-name')).toBeFocused();
+ await form.locator('#contact-name').fill('Example Learner');
+ await form.locator('#contact-email').fill('not-an-email');
+ await expect(form.locator('#contact-errors li')).toHaveCount(1);
+ await expect(form.locator('#contact-email-error')).toBeVisible();
+ await form.locator('#contact-email').fill('learner@example.com');
+ await expect(form.locator('#contact-errors')).toBeHidden();
+ await expect(form.locator('#contact-phone')).toHaveValue('+27 11 555 0123');
+ await expect(form.locator('#contact-message')).toHaveValue('Please contact me about training.');
+ await form.getByRole('button',{name:'Check contact details'}).click();
+ await expect(form.locator('#contact-result')).toHaveText('Details validated. No data was sent.');
+ await expect(form.locator('#contact-name')).not.toHaveAttribute('aria-invalid');
+});
+test('contact demo cannot submit information without JavaScript',async({browser})=>{
+ const context=await browser.newContext({javaScriptEnabled:false});
+ const page=await context.newPage();
+ for(const route of ['/forms/','/lead-capture/']){
+  await page.goto(route);
+  await expect(page.locator('[data-contact-example] button[type=submit]')).toBeDisabled();
+  await page.locator('#contact-name').fill('Example Learner');
+  await page.locator('#contact-name').press('Enter');
+  await expect(page).toHaveURL(new RegExp(route+'$'));
+ }
+ await context.close();
+});
+test('lead capture pattern supports recovery without submitting data',async({page})=>{
+ const sent=[];page.on('request',req=>{if(req.method()!=='GET')sent.push(req.url());});
+ await page.setViewportSize({width:320,height:900});
+ await page.goto('/lead-capture/');await requiredOnly(page);
+ const form=page.locator('#lead-example');
+ await form.locator('#lead-message').fill('We need cloud training.');
+ await form.getByRole('button',{name:'Check enquiry details'}).click();
+ await expect(form.locator('#contact-errors')).toBeFocused();
+ await expect(form.locator('#contact-errors li')).toHaveCount(2);
+ await form.locator('#contact-name').fill('Example Learner');
+ await form.locator('#contact-email').fill('learner@example.com');
+ await expect(form.locator('#contact-errors')).toBeHidden();
+ await expect(form.locator('#lead-message')).toHaveValue('We need cloud training.');
+ await form.getByRole('button',{name:'Check enquiry details'}).click();
+ await expect(form.locator('#contact-result')).toHaveText('Details validated. No data was sent.');
+ expect(sent).toEqual([]);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
 test('account menu uses real external destinations',async({page})=>{
  await page.goto('/');await requiredOnly(page);await page.getByLabel('Account and employee login').click();await expect(page.getByRole('link',{name:'Employee / Microsoft 365'})).toHaveAttribute('href','https://myapps.microsoft.com/');await page.keyboard.press('Escape');await expect(page.locator('.account')).not.toHaveAttribute('open','');
 });
@@ -34,7 +87,7 @@ for(const width of [320,390,768,1280,1920])test(`responsive layout and mobile na
  await page.setViewportSize({width,height:900});await page.goto('/');await requiredOnly(page);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);if(width<1000){await page.getByRole('button',{name:'Open navigation'}).click();await expect(page.locator('#mobile-navigation')).toBeVisible();await page.locator('#mobile-navigation').getByRole('link',{name:'Buttons',exact:true}).click();await expect(page).toHaveURL(/buttons/);}else{await expect(page.locator('.sidebar')).toBeVisible();}await page.screenshot({path:`test-results/home-${width}.png`,fullPage:true});
 });
 for(const theme of ['light','dark'])test(`automated accessibility checks in ${theme} theme`,async({page})=>{
- await page.emulateMedia({colorScheme:theme});for(const route of ['/','/forms/','/tabs/','/tables/','/colour/','/tokens/']){await page.goto(route);if(await page.locator('#consent-banner').isVisible())await requiredOnly(page);await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});const issues=await page.evaluate(async()=>{const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}});return r.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)}));});expect(issues,route).toEqual([]);}
+ await page.emulateMedia({colorScheme:theme});for(const route of ['/','/forms/','/lead-capture/','/motion/','/tabs/','/tables/','/cards/','/colour/','/tokens/']){await page.goto(route);if(await page.locator('#consent-banner').isVisible())await requiredOnly(page);await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});const issues=await page.evaluate(async()=>{const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}});return r.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)}));});expect(issues,route).toEqual([]);}
 });
 
 test('standalone components keep input controls within their container',async({page})=>{
@@ -61,7 +114,7 @@ test('group swatches copy hex, fit mobile and support earlier token names and li
  const skunkBlue=palette.getByRole('button',{name:/Skunk Blue/});
  await expect(page.getByRole('heading',{name:'The core palette'})).toBeVisible();
  await expect(page.locator(':target')).toContainText('Skunkworks Group palette');
- await expect(palette.getByRole('button')).toHaveCount(8);
+ await expect(palette.getByRole('button')).toHaveCount(12);
  await expect(skunkBlue).toContainText('RGB 30, 107, 208');
  await expect(skunkBlue.locator('span')).toHaveCSS('background-color','rgb(30, 107, 208)');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
@@ -83,4 +136,17 @@ test('group swatches copy hex, fit mobile and support earlier token names and li
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
  await page.goto('/tokens/#academy-tokens');
  await expect(page.locator(':target')).toHaveText('Skunkworks Group palette tokens');
+});
+
+for(const theme of ['light','dark'])test(`Group structural colours are neutral in ${theme} theme`,async({page})=>{
+ await page.emulateMedia({colorScheme:theme});await page.goto('/');await requiredOnly(page);
+ const expected=theme==='light'?'rgb(255, 255, 255)':'rgb(17, 17, 17)';
+ await expect(page.locator('body')).toHaveCSS('background-color',expected);
+ await expect(page.locator('.topbar')).toHaveCSS('background-color',expected);
+ await expect(page.locator('.hero-visual')).toHaveCSS('background-color','rgb(17, 17, 17)');
+ await expect(page.locator('.brand-feature-mark')).toHaveCSS('background-color','rgb(17, 17, 17)');
+ await expect(page.locator('.hero-visual')).toHaveCSS('color','rgb(255, 255, 255)');
+ await page.goto('/colour/#group-palette');
+ const colours=await page.locator('#group-palette .group-ratio-bar span').evaluateAll(spans=>spans.map(s=>getComputedStyle(s).backgroundColor));
+ expect(colours).toEqual(['rgb(247, 247, 245)','rgb(17, 17, 17)']);
 });
