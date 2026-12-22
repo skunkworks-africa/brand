@@ -88,6 +88,8 @@ The suggested starting point for light layouts is **70% White / Off White · 20%
 
 Interface icons and scalable 96 × 96 pictograms provide a consistent visual vocabulary for technology, intelligence, infrastructure and learning. The gallery above displays four existing pictograms on approved light surfaces. Browse and download individual assets in the [iconography library](https://brand.skunkworks.africa/iconography/).
 
+The [product and app icon library](https://brand.skunkworks.africa/iconography/#product-icons) provides Skunky, EasyFile, Sales Cloud, Marketing Cloud, 365 MCP Server, Academy and ClAi icons as 1024 × 1024 PNG and SVG compositions in both themes. Use the [machine-readable manifest](assets/product-icons/manifest.json) for asset paths and integrity hashes. Product icons are for application identity, not functional controls.
+
 ## 03 / Components and experiences
 
 [![Illustrative light and dark theme examples showing navigation, form controls, actions and status.](assets/readme/component-themes.svg)](https://brand.skunkworks.africa/components/)

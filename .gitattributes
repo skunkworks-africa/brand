@@ -1,0 +1,4 @@
+# Preserve reproducible product asset bytes and manifest checksums across OSes.
+assets/product-icons/**/*.svg -text whitespace=cr-at-eol
+assets/product-icons/**/*.png -text
+assets/product-icons/manifest.json text eol=lf
