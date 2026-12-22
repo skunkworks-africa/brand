@@ -6,9 +6,11 @@ import {navigationIcons} from './navigation-icons.mjs';
 import {renderMotionTokens} from './motion/content.mjs';
 import {buildLogos} from './logos/build.mjs';
 import {additions,renderAsset} from './iconography/collection.mjs';
+import {buildProductIconManifest} from './iconography/product-icons.mjs';
 const root=fileURLToPath(new URL('.',import.meta.url));
 const logoCssVersion=createHash('sha256').update(await readFile(root+'logos/library.css')).digest('hex').slice(0,12);
 await buildLogos(root);
+await buildProductIconManifest(root);
 for (const kind of ['icons','pictograms']) {
   for (const asset of additions) await writeFile(root+`assets/${kind}/${asset.id}.svg`,renderAsset(asset,kind));
 }

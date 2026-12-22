@@ -1,0 +1,247 @@
+{
+  "collection": "Skunkworks Product and App Icons",
+  "width": 1024,
+  "height": 1024,
+  "themeVariants": [
+    "light",
+    "dark"
+  ],
+  "sources": [
+    "https://brand.skunkworks.africa/assets/logos/mark-black.svg",
+    "https://brand.skunkworks.africa/assets/logos/mark-white.svg",
+    "https://brand.skunkworks.africa/assets/icons/learning.svg"
+  ],
+  "products": [
+    {
+      "id": "skunky",
+      "name": "Skunky",
+      "description": "AI companion",
+      "variants": [
+        {
+          "theme": "light",
+          "png": {
+            "path": "/assets/product-icons/skunky/skunky-light.png",
+            "sha256": "eae49c9c58d35798c7cafb4dd31de222bad1bac6f52ba7ee98fb89ec8cbb9fcc",
+            "sizeBytes": 64477
+          },
+          "svg": {
+            "path": "/assets/product-icons/skunky/skunky-light.svg",
+            "sha256": "f165a729fbb5209640baeb6a3a06bed68ea8e579783e11807bd643e00de55ba9",
+            "sizeBytes": 419075
+          }
+        },
+        {
+          "theme": "dark",
+          "png": {
+            "path": "/assets/product-icons/skunky/skunky-dark.png",
+            "sha256": "859bd5801a3b71322f987db83be1dbb77741cb24c36f63fbd6105cd6443a098a",
+            "sizeBytes": 62440
+          },
+          "svg": {
+            "path": "/assets/product-icons/skunky/skunky-dark.svg",
+            "sha256": "9ddab9ab45b93681b025b960cac73def27118775adfaed87908ff8d6d3f35453",
+            "sizeBytes": 167849
+          }
+        }
+      ]
+    },
+    {
+      "id": "easyfile",
+      "name": "EasyFile",
+      "description": "File management",
+      "variants": [
+        {
+          "theme": "light",
+          "png": {
+            "path": "/assets/product-icons/easyfile/easyfile-light.png",
+            "sha256": "6f07828077b9ec30e1e907eaeb7f27aba2f5c88f02443a3ed7ffbdb22b6b8f7c",
+            "sizeBytes": 34445
+          },
+          "svg": {
+            "path": "/assets/product-icons/easyfile/easyfile-light.svg",
+            "sha256": "e57f39a3b8d9aba71b5e34aadd12ef1cafb2160954e840db9195297a21638d0b",
+            "sizeBytes": 167858
+          }
+        },
+        {
+          "theme": "dark",
+          "png": {
+            "path": "/assets/product-icons/easyfile/easyfile-dark.png",
+            "sha256": "da73b9456caea988d7d84ae710693dbb3fc678a8e4d32ac4278ead1867496016",
+            "sizeBytes": 35837
+          },
+          "svg": {
+            "path": "/assets/product-icons/easyfile/easyfile-dark.svg",
+            "sha256": "aabf534c511061f7d4dbd655610d88309196454ed3c344e5e93b72bafc196fcd",
+            "sizeBytes": 419080
+          }
+        }
+      ]
+    },
+    {
+      "id": "sales-cloud",
+      "name": "Sales Cloud",
+      "description": "CRM and sales",
+      "variants": [
+        {
+          "theme": "light",
+          "png": {
+            "path": "/assets/product-icons/sales-cloud/sales-cloud-light.png",
+            "sha256": "bbdf9f7d7d30e739c0fd52534909c1aa22230fa6e0d2a39e8adff46919493093",
+            "sizeBytes": 47625
+          },
+          "svg": {
+            "path": "/assets/product-icons/sales-cloud/sales-cloud-light.svg",
+            "sha256": "b5e133f49b853668c106b8ad986ffb4dbdb2a7adab097816e514383b782986bc",
+            "sizeBytes": 167896
+          }
+        },
+        {
+          "theme": "dark",
+          "png": {
+            "path": "/assets/product-icons/sales-cloud/sales-cloud-dark.png",
+            "sha256": "0e9a36c057414482b69845856f69569e6883d3d689ee9f1188c41af901f4b0fc",
+            "sizeBytes": 49604
+          },
+          "svg": {
+            "path": "/assets/product-icons/sales-cloud/sales-cloud-dark.svg",
+            "sha256": "99f447e89f18ff44302448a531971bef609f5e7575f98f2b7ad0c4a9d7bdc0d5",
+            "sizeBytes": 419118
+          }
+        }
+      ]
+    },
+    {
+      "id": "marketing-cloud",
+      "name": "Marketing Cloud",
+      "description": "Campaign management",
+      "variants": [
+        {
+          "theme": "light",
+          "png": {
+            "path": "/assets/product-icons/marketing-cloud/marketing-cloud-light.png",
+            "sha256": "07d72861eb3aa10ae57b287a4afa98403be43c29c94c3652421b131c4ded9020",
+            "sizeBytes": 49983
+          },
+          "svg": {
+            "path": "/assets/product-icons/marketing-cloud/marketing-cloud-light.svg",
+            "sha256": "2a2bc823f1e8bd277df33ebf55dddea3973dbc2bc2ae8b7316780ca63767da68",
+            "sizeBytes": 167958
+          }
+        },
+        {
+          "theme": "dark",
+          "png": {
+            "path": "/assets/product-icons/marketing-cloud/marketing-cloud-dark.png",
+            "sha256": "c7621c472e6d9a076c5d176c7df94cf0da315676ef06f876b589f8ff523dc94e",
+            "sizeBytes": 51924
+          },
+          "svg": {
+            "path": "/assets/product-icons/marketing-cloud/marketing-cloud-dark.svg",
+            "sha256": "39a3bdba1e3ba3f54041f8b35235366423f5fd0b6e2be05ed134d759298b85fb",
+            "sizeBytes": 419180
+          }
+        }
+      ]
+    },
+    {
+      "id": "365-mcp-server",
+      "name": "365 MCP Server",
+      "description": "Microsoft 365 partner operations",
+      "variants": [
+        {
+          "theme": "light",
+          "png": {
+            "path": "/assets/product-icons/365-mcp-server/365-mcp-server-light.png",
+            "sha256": "948600f3ec8a23e4098b0bb38e454875532ab4f8bce122ed221a4b6fadfefd62",
+            "sizeBytes": 41090
+          },
+          "svg": {
+            "path": "/assets/product-icons/365-mcp-server/365-mcp-server-light.svg",
+            "sha256": "bdaf7015d43da5f5fd11ac65db6ecff3dbf542279ece751b7f3aa6efb7a002c3",
+            "sizeBytes": 168091
+          }
+        },
+        {
+          "theme": "dark",
+          "png": {
+            "path": "/assets/product-icons/365-mcp-server/365-mcp-server-dark.png",
+            "sha256": "511ff262207238850c3be542a51524ec4eae4a3a0cac98d6d568306f5a08acf1",
+            "sizeBytes": 42221
+          },
+          "svg": {
+            "path": "/assets/product-icons/365-mcp-server/365-mcp-server-dark.svg",
+            "sha256": "61a8607eef55e476500fca1257542add4cdb05995a150504b960135298e58d55",
+            "sizeBytes": 419313
+          }
+        }
+      ]
+    },
+    {
+      "id": "academy",
+      "name": "Academy",
+      "description": "Learning and skills",
+      "variants": [
+        {
+          "theme": "light",
+          "png": {
+            "path": "/assets/product-icons/academy/academy-light.png",
+            "sha256": "e490fb0aaf9abaa31b8162ea399bac9b97fb23afb0dca2ccf2df3474c6e8c812",
+            "sizeBytes": 45043
+          },
+          "svg": {
+            "path": "/assets/product-icons/academy/academy-light.svg",
+            "sha256": "4f8b0e783b35897297b1ca17b3ce9d4cd9794ee2593342eaa66a7c99636a88b4",
+            "sizeBytes": 167841
+          }
+        },
+        {
+          "theme": "dark",
+          "png": {
+            "path": "/assets/product-icons/academy/academy-dark.png",
+            "sha256": "52fb31b11374dc0b740a9ab21ac4af28a380561c19413a16cb8e79c8f3af2924",
+            "sizeBytes": 46387
+          },
+          "svg": {
+            "path": "/assets/product-icons/academy/academy-dark.svg",
+            "sha256": "c4392e6b33f616a961e3f6a93b94295e421bfb635f846c30275dab72fdd1c85e",
+            "sizeBytes": 419063
+          }
+        }
+      ]
+    },
+    {
+      "id": "clai",
+      "name": "ClAi",
+      "description": "AI studio",
+      "variants": [
+        {
+          "theme": "light",
+          "png": {
+            "path": "/assets/product-icons/clai/clai-light.png",
+            "sha256": "2d93cf2d70809fc64dbb0a747682faa6d4630c7e7018e5bdd4c43180a6c54a09",
+            "sizeBytes": 38370
+          },
+          "svg": {
+            "path": "/assets/product-icons/clai/clai-light.svg",
+            "sha256": "d9d5a20ea0d9539fa77209e5e9a4484e0ba870611e93ac43bbc6e6af7edf3cdc",
+            "sizeBytes": 167878
+          }
+        },
+        {
+          "theme": "dark",
+          "png": {
+            "path": "/assets/product-icons/clai/clai-dark.png",
+            "sha256": "b23c982acf1a55e71580e7a84f5c04cf7e02f07853b95eb6bfa921da778525d6",
+            "sizeBytes": 39811
+          },
+          "svg": {
+            "path": "/assets/product-icons/clai/clai-dark.svg",
+            "sha256": "bb7a4c8ac910dd3f5e8f1f02fa5ff7fa51895cacbcfbb990c2cd4a8b84e6232c",
+            "sizeBytes": 419100
+          }
+        }
+      ]
+    }
+  ]
+}
