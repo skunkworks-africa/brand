@@ -7,10 +7,13 @@ import {renderMotionTokens} from './motion/content.mjs';
 import {buildLogos} from './logos/build.mjs';
 import {additions,renderAsset} from './iconography/collection.mjs';
 import {buildProductIconManifest} from './iconography/product-icons.mjs';
+import {domainsIcons,renderDomainsIcon} from './iconography/domains-icons.mjs';
 const root=fileURLToPath(new URL('.',import.meta.url));
 const logoCssVersion=createHash('sha256').update(await readFile(root+'logos/library.css')).digest('hex').slice(0,12);
 await buildLogos(root);
 await buildProductIconManifest(root);
+await mkdir(root+"assets/icons/domains",{recursive:true});
+for(const asset of domainsIcons) await writeFile(root+"assets/icons/domains/"+asset.id+".svg",renderDomainsIcon(asset));
 for (const kind of ['icons','pictograms']) {
   for (const asset of additions) await writeFile(root+`assets/${kind}/${asset.id}.svg`,renderAsset(asset,kind));
 }
